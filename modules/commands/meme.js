@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.0",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Random ảnh chế :D",
+	description: "Get a random meme :D",
 	commandCategory: "random-img",
 	cooldowns: 1,
 	dependencies: {
