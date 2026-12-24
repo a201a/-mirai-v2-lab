@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 1,
 	credits: "Mirai Team",
-	description: "Thông báo rankup cho từng nhóm, người dùng",
+	description: "Send rank-up notifications to groups and users",
 	commandCategory: "system",
 	dependencies: {
 		"fs-extra": ""
@@ -64,10 +64,10 @@ module.exports.handleEvent = async function({ api, event, Currencies, Users, get
 
 module.exports.languages = {
 	"vi": {
-		"on": "bật",
-		"off": "tắt",
-		"successText": "thành công thông báo rankup!",
-		"levelup": "Trình độ chém gió của {name} đã đạt tới level {level}"
+		"on": "on",
+		"off": "off",
+		"successText": "rank-up notification settings updated successfully!",
+		"levelup": "{name}'s chatter level has reached level {level}"
 	},
 	"en": {
 		"on": "on",
