@@ -3,9 +3,9 @@ module.exports.config = {
 	version: "1.0.2",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Hướng dẫn cho người mới",
+	description: "Getting started guide",
 	commandCategory: "system",
-	usages: "[Tên module]",
+	usages: "[module name]",
 	cooldowns: 5,
 	envConfig: {
 		autoUnsend: true,
@@ -15,11 +15,11 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"moduleInfo": "「 %1 」\n%2\n\n❯ Cách sử dụng: %3\n❯ Thuộc nhóm: %4\n❯ Thời gian chờ: %5 giây(s)\n❯ Quyền hạn: %6\n\n» Module code by %7 «",
-		"helpList": '[ Hiện tại đang có %1 lệnh có thể sử dụng trên bot này, Sử dụng: "%2help nameCommand" để xem chi tiết cách sử dụng! ]"',
-		"user": "Người dùng",
-        "adminGroup": "Quản trị viên nhóm",
-        "adminBot": "Quản trị viên bot"
+		"moduleInfo": "「 %1 」\n%2\n\n❯ Usage: %3\n❯ Category: %4\n❯ Cooldown: %5 second(s)\n❯ Permission: %6\n\n» Module coded by %7 «",
+		"helpList": '[ There are currently %1 available commands on this bot. Use "%2help commandName" for usage details. ]"',
+		"user": "User",
+        "adminGroup": "Group administrator",
+        "adminBot": "Bot administrator"
 	},
 	"en": {
 		"moduleInfo": "「 %1 」\n%2\n\n❯ Usage: %3\n❯ Category: %4\n❯ Waiting time: %5 seconds(s)\n❯ Permission: %6\n\n» Module code by %7 «",
