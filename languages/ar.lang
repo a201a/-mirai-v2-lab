@@ -18,7 +18,7 @@ mirai.cantInstallPackage=تعذّر تثبيت الحزمة %1 للوحدة %2،
 mirai.loadedPackage=تم تثبيت جميع الحزم المطلوبة للوحدة %1 بنجاح
 mirai.loadedConfig=تم تثبيت إعدادات الوحدة %1 بنجاح
 mirai.cantLoadConfig=تعذّر تحميل إعدادات الوحدة %1، الخطأ: %2
-mirai.cantOnload=تعذّر تشغيل إعداد الوحدة %1، الخطأ: %2
+mirai.cantOnload=تعذّر تشغيل إعداد الوحدة %1، الخطأ: %1
 mirai.successLoadModule=تم تحميل الوحدة %1 بنجاح
 mirai.failLoadModule=تعذّر تحميل الوحدة %1، الخطأ: %2
 mirai.finishLoadModule=تم تحميل أوامر %1 وحدة وأحداث %2 وحدة بنجاح
@@ -87,7 +87,7 @@ handleCreateDatabase.newUser=مستخدم جديد: %1
 # includes/handle/handleEvent.js
 
 handleEvent.executeEvent=[ %1 ] نُفّذ الحدث: %2 في المحادثة: %3 | مدة التنفيذ: %4ms
-handleEvent.eventError=حدث خطأ أثناء تنفيذ الحدث %1، الخطأ: %2
+handleEvent.eventError=حدث خطأ أثناء تنفيذ الحدث %1، الخطأ: %12
 
 # includes/handle/handleReaction.js
 
