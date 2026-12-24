@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.2",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Hun, ôm, ... đủ thứ trò in here!",
+	description: "Hug, cuddle, and other roleplay actions!",
 	commandCategory: "random-img",
 	cooldowns: 1,
 	dependencies: {
@@ -84,9 +84,9 @@ module.exports.handleEvent = async ({ event, api }) => {
 
 module.exports.languages = {
 	"vi": {
-		"on": "bật",
-		"off": "tắt",
-		"successText": "thành công roleplay!"
+		"on": "on",
+		"off": "off",
+		"successText": "roleplay action completed!"
 	},
 	"en": {
 		"on": "on",
