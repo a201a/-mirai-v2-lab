@@ -3,17 +3,17 @@ module.exports.config = {
 	version: "1.0.0",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Random một con số bất kì trong một khoảng",
+	description: "Generate a random number within a range",
 	commandCategory: "other",
 	cooldowns: 5
 };
 
 module.exports.languages = {
 	"vi": {
-		"returnResultDefault": "%1 có lẽ là một con số may mắn :thinking:",
-		"invalidMax": "Khoảng giới hạn số quay không hợp lệ",
-		"invalidInput": "Khoảng bắt đầu hoặc khoảng kết thúc không phải là một con số hợp lệ!",
-		"returnResult": "%1 có lẽ là một con số may mắn trong khoảng từ %2 đến %3 :thinking:"
+		"returnResultDefault": "%1 might be a lucky number :thinking:",
+		"invalidMax": "The specified number range is invalid",
+		"invalidInput": "The start or end of the range is not a valid number!",
+		"returnResult": "%1 might be a lucky number between %2 and %3 :thinking:"
 	},
 
 	"en": {
