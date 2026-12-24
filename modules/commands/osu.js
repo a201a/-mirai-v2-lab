@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.2",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Lấy thông tin osu thông qua tên người dùng",
+	description: "Get osu! information by username",
 	commandCategory: "other",
 	usages: "osu username",
 	cooldowns: 5,
@@ -15,7 +15,7 @@ module.exports.config = {
 
 module.exports.languages = {
     "vi": {
-        "missingUsername": "Hãy nhập username mà bạn muốn tìm kiếm thông tin"
+        "missingUsername": "Please enter the username you want to look up"
     },
     "en": {
         "missingUsername": "Missing username!"
