@@ -3,7 +3,7 @@ module.exports.config = {
 	eventType: ["log:subscribe"],
 	version: "1.0.4",
 	credits: "Mirai Team",
-	description: "Thông báo bot hoặc người vào nhóm",
+	description: "Notify when the bot or a user joins the group",
 	dependencies: {
 		"fs-extra": ""
 	}
@@ -41,10 +41,10 @@ module.exports.run = async function({ api, event, Users }) {
 			}
 			memLength.sort((a, b) => a - b);
 			
-			(typeof threadData.customJoin == "undefined") ? msg = "Welcome aboard {name}.\nChào mừng đã đến với {threadName}.\n{type} là thành viên thứ {soThanhVien} của nhóm 🥳" : msg = threadData.customJoin;
+			(typeof threadData.customJoin == "undefined") ? msg = "Welcome aboard {name}.\nWelcome to {threadName}.\n{type} are the group's {soThanhVien}th member 🥳" : msg = threadData.customJoin;
 			msg = msg
 			.replace(/\{name}/g, nameArray.join(', '))
-			.replace(/\{type}/g, (memLength.length > 1) ?  'các bạn' : 'bạn')
+			.replace(/\{type}/g, (memLength.length > 1) ?  'you all' : 'you')
 			.replace(/\{soThanhVien}/g, memLength.join(', '))
 			.replace(/\{threadName}/g, threadName);
 
