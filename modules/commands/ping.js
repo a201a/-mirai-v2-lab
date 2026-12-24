@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.4",
 	hasPermssion: 1,
 	credits: "Mirai Team",
-	description: "tag toàn bộ thành viên",
+	description: "Mention all group members",
 	commandCategory: "system",
 	usages: "[Text]",
 	cooldowns: 80
