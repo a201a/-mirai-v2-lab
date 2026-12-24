@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.3",
 	hasPermssion: 0,
 	credits: "CataliCS",
-	description: "Lấy rank hiện tại của bạn trên hệ thống bot, remake rank_card from canvacord",
+	description: "Get your current rank in the bot system (rank card remake from canvacord)",
 	commandCategory: "system",
 	cooldowns: 20,
 	dependencies: {
@@ -133,7 +133,7 @@ module.exports.getInfo = async (uid, Currencies) => {
 
 module.exports.languages = {
 	"vi": {
-		"userNotExist": "Bạn hiện không có trong cơ sở dữ liệu nên không thể thấy thứ hạng của mình, vui lòng thử lại sau 5 giây."
+		"userNotExist": "You are not in the database yet, so your rank cannot be displayed. Please try again in 5 seconds."
 	},
 	"en" :{
 		"userNotExist": "You are not currently in the database so you cannot see your rank, please try again in 5 seconds."
