@@ -14,7 +14,7 @@ module.exports.config = {
 
 module.exports.languages = {
     "vi": {
-        "all": "%1/ %2 với %3 tin nhắn\n",
+        "all": "%1/ %2 with %3 messages\n",
         "mention": "%1 is ranked %2 with %3 messages",
         "myself": "You are ranked %1 with %2 messages"
     },
