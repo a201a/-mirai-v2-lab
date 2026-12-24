@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "CatalizCS",
-	description: "Phát video thông qua link YouTube hoặc từ khoá tìm kiếm",
+	description: "Play a video using a YouTube link or a search keyword",
 	commandCategory: "media",
 	usages: "[Text]",
 	cooldowns: 10,
@@ -21,11 +21,11 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"overSizeAllow": "Không thể gửi file vì dung lượng lớn hơn 25MB.",
-		"returnError": "Đã xảy ra vấn đề khi đang xử lý request, lỗi: %1",
-		"cantProcess": "Không thể xử lý yêu cầu của bạn!",
-		"missingInput": "Phần tìm kiếm không được để trống!",
-		"returnList": "🎼 Có %1 kết quả trùng với từ khoá tìm kiếm của bạn: \n%2\nHãy reply(phản hồi) chọn một trong những tìm kiếm trên"
+		"overSizeAllow": "Unable to send the file because it exceeds 25 MB.",
+		"returnError": "An error occurred while processing the request. Error: %1",
+		"cantProcess": "Unable to process your request!",
+		"missingInput": "The search query cannot be empty!",
+		"returnList": "🎼 Found %1 results matching your search query:\n%2\nReply with your selection."
 	},
 	"en": {
 		"overSizeAllow": "Can't send fine because it's bigger than 25MB.",
