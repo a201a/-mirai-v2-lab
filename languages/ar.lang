@@ -1,0 +1,108 @@
+# ملف اللغة العربية لمشروع Mirai
+# استخدم \n للانتقال إلى سطر جديد داخل الرسالة.
+# بعد تغيير اللغة أو هذا الملف، أعد تشغيل البوت.
+# حافظ على مفاتيح الترجمة والعناصر النائبة مثل %1 و%2 كما هي.
+
+# If you want to move down the line, please use \n. e.g: SpermLord\nCatalizcs.
+# After changed, you have to restart the bot to use.
+# Put the # character at the beginning of each sentence if you don't want the code to run those lines. 
+# Thanks to https://www.facebook.com/duong.than.net for translate to English!
+
+# mirai.js 
+
+mirai.errorFormat=تنسيق الوحدة غير صحيح!
+mirai.nameExist=اسم الوحدة مستخدم في وحدة أخرى!
+mirai.notFoundLanguage=الوحدة %1 لا تدعم لغتك
+mirai.notFoundPackage=تعذّر العثور على الحزمة %1 المطلوبة للوحدة %2، جارٍ تثبيتها...
+mirai.cantInstallPackage=تعذّر تثبيت الحزمة %1 للوحدة %2، الخطأ: %3
+mirai.loadedPackage=تم تثبيت جميع الحزم المطلوبة للوحدة %1 بنجاح
+mirai.loadedConfig=تم تثبيت إعدادات الوحدة %1 بنجاح
+mirai.cantLoadConfig=تعذّر تحميل إعدادات الوحدة %1، الخطأ: %2
+mirai.cantOnload=تعذّر تشغيل إعداد الوحدة %1، الخطأ: %2
+mirai.successLoadModule=تم تحميل الوحدة %1 بنجاح
+mirai.failLoadModule=تعذّر تحميل الوحدة %1، الخطأ: %2
+mirai.finishLoadModule=تم تحميل أوامر %1 وحدة وأحداث %2 وحدة بنجاح
+mirai.foundPathAppstate=تم العثور على ملف appstate
+mirai.notFoundPathAppstate=لم يتم العثور على ملف appstate
+mirai.checkListGban=جارٍ التحقق من قائمة الحظر العامة...
+mirai.banDevice=تم حظر جهازك من مشروع Mirai. يُرجى مراجعة دعم المشروع لمعرفة التفاصيل وطلب رفع الحظر.
+mirai.keyNotSameFormat=التنسيق غير صحيح؛ يجب أن يتكون الرمز من ٦ أرقام.
+mirai.codeInputExpired=الرمز الذي أدخلته غير صحيح أو انتهت صلاحيته.
+mirai.unbanDeviceSuccess=تم رفع الحظر عن جهازك. أعد تشغيل البوت للمتابعة.
+mirai.userBanned=تم حظرك من مشروع Mirai بتاريخ %1 للسبب الآتي: %2. يُرجى التواصل مع الدعم لمعرفة التفاصيل.
+mirai.finishCheckListGban=اكتمل التحقق من قائمة الحظر العامة
+mirai.handleListenError=حدث خطأ غير متوقع في handleListener، الخطأ: %1
+mirai.warningSourceCode=تم اكتشاف تغيير في بنية الشيفرة المصدرية؛ أوقف التشغيل فوراً!
+mirai.refreshListen=تم تحديث handleListener...
+mirai.successConnectDatabase=تم الاتصال بقاعدة البيانات بنجاح!
+mirai.failConnectDatabase=فشل الاتصال بقاعدة البيانات، الخطأ: %1
+
+# includes/listen.js
+
+listen.startLoadEnvironment=جارٍ تحميل متغيرات البيئة...
+listen.loadedEnvironmentThread=تم تحميل متغيرات بيئة المحادثات بنجاح
+listen.loadedEnvironmentUser=تم تحميل متغيرات بيئة المستخدمين بنجاح
+listen.successLoadEnvironment=تم تحميل متغيرات البيئة بنجاح
+listen.failLoadEnvironment=تعذّر تحميل متغيرات البيئة، الخطأ: %1
+
+# includes/controller/currencies.js
+
+currencies.needObjectOrArray=يجب أن تكون القيمة مصفوفة أو كائناً أو كليهما
+currencies.needObject=يجب أن تكون القيمة كائناً
+currencies.needNumber=يجب أن تكون القيمة رقماً
+
+# includes/controller/threads.js
+
+threads.needObjectOrArray=يجب أن تكون القيمة مصفوفة أو كائناً أو كليهما
+threads.needObject=يجب أن تكون القيمة كائناً
+
+# includes/controller/users.js
+
+users.needObjectOrArray=يجب أن تكون القيمة مصفوفة أو كائناً أو كليهما
+users.needObject=يجب أن تكون القيمة كائناً
+
+# includes/handle/handleCommand.js
+
+handleCommand.userBanned=لا يمكنك استخدام البوت حالياً!\n%1\n%2
+handleCommand.threadBanned=لا يمكن لمحادثتك استخدام البوت حالياً!\n%1\n%2
+handleCommand.commandNotExist=الأمر الذي استخدمته غير موجود. هل تقصد "%1"؟
+handleCommand.commandThreadBanned=محادثتك ممنوعة من استخدام الأمر "%1"
+handleCommand.commandUserBanned=أنت ممنوع من استخدام الأمر "%1"
+handleCommand.threadNotAllowNSFW=لا يُسمح لهذه المحادثة باستخدام أوامر المحتوى غير الملائم (NSFW)
+handleCommand.cantGetInfoThread=تعذّر الحصول على معلومات المحادثة، الخطأ: %1
+handleCommand.permssionNotEnough=ليست لديك الصلاحيات الكافية لاستخدام الأمر "%1"
+handleCommand.cantSetMessageReaction=حدث خطأ غير متوقع أثناء تعيين التفاعل على الرسالة، الخطأ: %1
+handleCommand.executeCommand=[ %1 ] نُفّذ الأمر: %2 بواسطة المستخدم: %3 في المحادثة: %4 | الوسائط: %5 | مدة التنفيذ: %6ms
+handleCommand.commandError=حدث خطأ غير متوقع أثناء تنفيذ الأمر %1، الخطأ: %2
+
+# includes/handle/handleCommandEvent.js
+
+handleCommandEvent.moduleError=حدث خطأ غير متوقع في الوحدة أثناء تنفيذ الأمر %1، الخطأ: %2
+
+# includes/handle/handleCreateDatabase.js
+
+handleCreateDatabase.newThread=محادثة جديدة: %1
+handleCreateDatabase.newUser=مستخدم جديد: %1
+
+# includes/handle/handleEvent.js
+
+handleEvent.executeEvent=[ %1 ] نُفّذ الحدث: %2 في المحادثة: %3 | مدة التنفيذ: %4ms
+handleEvent.eventError=حدث خطأ أثناء تنفيذ الحدث %1، الخطأ: %2
+
+# includes/handle/handleReaction.js
+
+handleReaction.missingValue=لا توجد قيمة كافية لمعالجة طلبك
+handleReaction.executeError=حدث خطأ أثناء معالجة ردّك، الخطأ: %1
+
+# includes/handle/handleReply.js
+
+handleReply.missingValue=لا توجد قيمة كافية لمعالجة طلبك
+handleReply.executeError=حدث خطأ أثناء معالجة ردّك، الخطأ: %1
+
+# includes/handle/handleSchedule.js
+
+handleSchedule.exectuteError=حدث خطأ أثناء تنفيذ المهمة المجدولة في الوحدة %1، الخطأ: %2
+
+# utils/index.js
+
+utils.throwError=[!] صيغة الأمر الذي تستخدمه غير صحيحة. استخدم %1help %2 لمعرفة طريقة الاستخدام.
