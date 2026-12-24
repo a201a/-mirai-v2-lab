@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.0",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Đổi biệt danh trong nhóm của bạn hoặc của người bạn tag",
+	description: "Change your group nickname or the nickname of a mentioned user",
 	commandCategory: "other",
 	usages: "[name]",
 	cooldowns: 3
