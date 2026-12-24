@@ -3,16 +3,16 @@ module.exports.config = {
 	version: "1.0.0",
 	hasPermssion: 1,
 	credits: "Mirai Team",
-	description: "Bật tắt quyền sử dụng các lệnh NSFW",
+	description: "Enable or disable access to NSFW commands",
 	commandCategory: "system",
 	cooldowns: 5,
 };
 
 module.exports.languages = {
     "vi": {
-        "returnSuccessEnable": "Đã cho phép thành viên sử dụng lệnh NSFW",
-        "returnSuccessDisable": "Đã cấm thành viên sử dụng lệnh NSFW",
-        "error": "Đã có lỗi xảy ra, vui lòng thử lại sau"
+        "returnSuccessEnable": "Members are now allowed to use NSFW commands",
+        "returnSuccessDisable": "Members are no longer allowed to use NSFW commands",
+        "error": "An error occurred. Please try again later."
     },
     "en": {
         "returnSuccessEnable": "Success enable NSFW command for this group",
