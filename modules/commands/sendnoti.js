@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 2,
 	credits: "Mirai Team",
-	description: "Gửi tin nhắn tới các nhóm!",
+	description: "Send a message to groups!",
 	commandCategory: "system",
 	usages: "[Text]",
 	cooldowns: 5
@@ -11,8 +11,8 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"sendSuccess": "Đã gửi tin nhắn đến %1 nhóm!",
-		"sendFail": "[!] Không thể gửi thông báo tới %1 nhóm"
+		"sendSuccess": "Message sent to %1 group(s)!",
+		"sendFail": "[!] Unable to send notifications to %1 group(s)"
 	},
 	"en": {
 		"sendSuccess": "Sent message to %1 thread!",
