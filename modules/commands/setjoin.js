@@ -3,9 +3,9 @@ module.exports.config = {
     version: "1.0.4",
     hasPermssion: 1,
     credits: "Mirai Team",
-    description: "Chỉnh sửa văn bản/ảnh động khi có thành viên mới tham gia",
+    description: "Customize the text or GIF shown when a new member joins",
     commandCategory: "config",
-    usages: "[gif/text] [Text hoặc url tải ảnh gif]",
+    usages: "[gif/text] [Text or GIF URL]",
     cooldowns: 10,
     dependencies: {
         "fs-extra": "",
@@ -25,16 +25,16 @@ module.exports.onLoad = function () {
 
 module.exports.languages = {
     "vi": {
-        "savedConfig": "Đã lưu tùy chỉnh của bạn thành công! dưới đây sẽ là phần preview:",
-        "tagMember": "[Tên thành viên]",
-        "tagType": "[Bạn/các bạn]",
-        "tagCountMember": "[Số thành viên]",
-        "tagNameGroup": "[Tên nhóm]",
-        "gifPathNotExist": "Nhóm của bạn chưa từng cài đặt gif join",
-        "removeGifSuccess": "Đã gỡ bỏ thành công file gif của nhóm bạn!",
-        "invaildURL": "Url bạn nhập không phù hợp!",
-        "internetError": "Không thể tải file vì url không tồn tại hoặc bot đã xảy ra vấn đề về mạng!",
-        "saveGifSuccess": "Đã lưu file gif của nhóm bạn thành công, bên dưới đây là preview:"
+        "savedConfig": "Your settings have been saved! Here is a preview:",
+        "tagMember": "[Member name]",
+        "tagType": "[You/you all]",
+        "tagCountMember": "[Member count]",
+        "tagNameGroup": "[Group name]",
+        "gifPathNotExist": "Your group has not configured a join GIF",
+        "removeGifSuccess": "The group's GIF was successfully removed!",
+        "invaildURL": "The URL you entered is invalid!",
+        "internetError": "Unable to download the file because the URL does not exist or the bot has a network issue!",
+        "saveGifSuccess": "The group's GIF was saved successfully. Here is a preview:"
     },
     "en": {
         "savedConfig": "Saved your config, here is preview:",
