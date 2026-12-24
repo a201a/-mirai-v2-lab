@@ -3,9 +3,9 @@ module.exports.config = {
 	version: "1.0.2",
 	hasPermssion: 2,
 	credits: "Mirai Team",
-	description: "Quản lý/Kiểm soát toàn bộ module của bot",
+	description: "Manage all bot modules",
 	commandCategory: "config",
-	usages: "[load/unload/loadAll/unloadAll/info] [tên module]",
+	usages: "[load/unload/loadAll/unloadAll/info] [module name]",
 	cooldowns: 5,
     dependencies: {
         "fs-extra": "",
@@ -16,24 +16,24 @@ module.exports.config = {
 
 module.exports.languages = {
     "vi": {
-        "nameExist": "Tên module bị trùng với một module mang cùng tên khác!",
-        "notFoundLanguage": "Module %1 không hỗ trợ ngôn ngữ ngôn ngữ của bạn",
-        "notFoundPackage": "Không tìm thấy package %1 hỗ trợ cho module %2, tiến hành cài đặt...",
-        "cantInstallPackage": "Không thể cài đặt package %1 cho module %2, lỗi: %3",
-        "loadedPackage": "Đã tải thành công toàn bộ package cho module %1",
-        "loadedConfig": "Đã tải thành công config cho module %1",
-        "cantLoadConfig": "Không thể tải config của module %1, lỗi: %2",
-        "cantOnload": "Không thể khởi chạy setup của module %1, lỗi: %1",
-        "successLoadModule": "Đã tải thành công module %1",
-        "failLoadModule": "Không thể tải thành công module %1, lỗi: %2",
-        "moduleError": "Những module đã xảy ra sự cố không mong muốn khi đang tải: \n\n%1",
+        "nameExist": "A module with this name already exists!",
+        "notFoundLanguage": "Module %1 does not support your language",
+        "notFoundPackage": "Package %1 required by module %2 was not found. Installing...",
+        "cantInstallPackage": "Unable to install package %1 for module %2. Error: %3",
+        "loadedPackage": "Successfully installed all packages for module %1",
+        "loadedConfig": "Successfully loaded configuration for module %1",
+        "cantLoadConfig": "Unable to load configuration for module %1. Error: %2",
+        "cantOnload": "Unable to run setup for module %1. Error: %1",
+        "successLoadModule": "Successfully loaded module %1",
+        "failLoadModule": "Failed to load module %1. Error: %2",
+        "moduleError": "The following modules encountered errors while loading: \n\n%1",
 
-        "unloadSuccess": "Đã hủy tải module %1",
-        "unloadedAll": "Đã hủy tải %1 module",
+        "unloadSuccess": "Successfully unloaded module %1",
+        "unloadedAll": "Successfully unloaded %1 module(s)",
 
-        "missingInput": "Tên module không được để trống!",
-        "moduleNotExist": "Module bạn nhập không tồn tại!",
-        "dontHavePackage": "Không có",
+        "missingInput": "Module name cannot be empty!",
+        "moduleNotExist": "The specified module does not exist!",
+        "dontHavePackage": "None",
         "infoModule": "=== %1 ===\n- Được code bởi: %2\n- Phiên bản: %3\n- Các package yêu cầu: %4"
     },
     "en": {
