@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.2",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Nhận 200 coins mỗi ngày!",
+	description: "Claim 200 coins every day!",
 	commandCategory: "economy",
     cooldowns: 5,
     envConfig: {
@@ -14,8 +14,8 @@ module.exports.config = {
 
 module.exports.languages = {
     "vi": {
-        "cooldown": "Bạn đang trong thời gian chờ\nVui lòng thử lại sau: %1 giờ %2 phút %3 giây!",
-        "rewarded": "Bạn đã nhận %1$, để có thể tiếp tục nhận, vui lòng quay lại sau 12 tiếng"
+        "cooldown": "You are on cooldown.\nPlease try again in: %1 hours, %2 minutes, %3 seconds!",
+        "rewarded": "You received $%1. Please come back in 12 hours to claim again."
     },
     "en": {
         "cooldown": "You received today's rewards, please come back after: %1 hours %2 minutes %3 seconds.",
