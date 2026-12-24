@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.2",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Tìm kiếm thông tin ảnh thông qua ảnh (chỉ dành cho anime và hentai)",
+	description: "Search for image information using an image (anime and hentai only)",
 	commandCategory: "media",
 	cooldowns: 5,
 	dependencies: {
@@ -17,11 +17,11 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"missingReply": "Vui lòng bạn reply bức ảnh cần phải tìm!",
-		"donthave": "Không có",
-		"dontknow": "Không biết",
-		"returnResult": "Đây là kết quả tìm kiếm được\n-------------------------\n- Độ tương tự: %1%\n- Material: %2\n- Nhân vật: %3\n- Tác giả: %4\n- Trang web phát hành: %5 - %6",
-		"returnNull": "Không thấy kết quả nào trùng với ảnh bạn đang tìm kiếm :'("
+		"missingReply": "Please reply to the image you want to search for!",
+		"donthave": "None",
+		"dontknow": "Unknown",
+		"returnResult": "Search results:\n-------------------------\n- Similarity: %1%\n- Material: %2\n- Characters: %3\n- Artist: %4\n- Source website: %5 - %6",
+		"returnNull": "No results matched the image you searched for :'("
 	},
 	"en": {
 		"missingReply": "Please reply the picture that you want to find!",
