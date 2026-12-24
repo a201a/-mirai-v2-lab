@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.2",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Kiểm tra thời gian bot đã online",
+	description: "Check how long the bot has been online",
 	commandCategory: "system",
 	cooldowns: 5,
 	dependencies: {
@@ -20,7 +20,7 @@ function byte2mb(bytes) {
 
 module.exports.languages = {
 	"vi": {
-		"returnResult": "Bot đã hoạt động được %1 giờ %2 phút %3 giây.\n\n❯ Tổng người dùng: %4\n❯ Tổng Nhóm: %5\n❯ Cpu đang sử dụng: %6%\n❯ Ram đang sử dụng: %7\n❯ Ping: %8ms\n\n=== This bot was made by CatalizCS and SpermLord ==="
+		"returnResult": "Bot has been online for %1 hours, %2 minutes, and %3 seconds.\n\n❯ Total users: %4\n❯ Total groups: %5\n❯ CPU usage: %6%\n❯ RAM usage: %7\n❯ Ping: %8ms\n\n=== This bot was made by CatalizCS and SpermLord ==="
 	},
 	"en": {
 		"returnResult": "Bot has been working for %1 hour(s) %2 minute(s) %3 second(s).\n\n❯ Total users: %4\n❯ Total Threads: %5\n❯ Cpu usage: %6%\n❯ RAM usage: %7\n❯ Ping: %8ms\n\n=== This bot was made by CatalizCS and SpermLord ==="
