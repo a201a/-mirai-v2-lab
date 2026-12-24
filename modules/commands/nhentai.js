@@ -3,9 +3,9 @@ module.exports.config = {
     version: "1.0.2",
     hasPermssion: 0,
     credits: "Mirai Team",
-    description: "Tìm kiếm thông tin truyện trên nhentai",
+    description: "Search for manga information on nhentai",
     commandCategory: "nsfw",
-    usages: "[ID truyện]",
+    usages: "[manga ID]",
     cooldowns: 5,
     dependencies: {
         "request": ""
@@ -14,9 +14,9 @@ module.exports.config = {
 
 module.exports.languages = {
     "vi": {
-        "genarateCode": "Code lý tưởng dành cho người anh em là: %1",
-        "notFound": "Không thể tìm thấy hentai manga bạn yêu cầu!",
-        "returnResult": "» Tên: %1\n» Tác giả: %2\n» Nhân vật: %3\n» Tags: %4\n» Liên kết: https://nhentai.net/g/%5"
+        "genarateCode": "Your suggested code is: %1",
+        "notFound": "The requested hentai manga could not be found!",
+        "returnResult": "» Title: %1\n» Artist: %2\n» Characters: %3\n» Tags: %4\n» Link: https://nhentai.net/g/%5"
     },
     "en": {
         "genarateCode": "The ideal code for you: %1",
