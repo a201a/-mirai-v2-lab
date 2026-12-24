@@ -32,7 +32,7 @@ module.exports.handleEvent = async ({ event, api, Users }) => {
 			values.player[key].card3 = card3;
 			values.player[key].tong = tong;
 			api.sendMessage(`Your cards: ${card1} | ${card2} | ${card3} \n\nYour total: ${tong}`, values.player[key].id, (error, info) => {
-				if (error) api.sendMessage(`Không thể deal cards cho người dùng: ${values.player[key].id}`, threadID)
+				if (error) api.sendMessage(`Unable to deal cards to user: ${values.player[key].id}`, threadID)
 			});
 				
 		}
@@ -44,8 +44,8 @@ module.exports.handleEvent = async ({ event, api, Users }) => {
 	if (body.indexOf("exchange cards") == 0) {
 		if (values.chiabai != 1) return;
 		var player = values.player.find(item => item.id == senderID);
-		if (player.doibai == 0) return api.sendMessage("Bạn đã sử dụng toàn bộ lượt exchange cards", threadID, messageID);
-		if (player.ready == true) return api.sendMessage("Bạn đã ready, bạn không thể exchange cards!", threadID, messageID);
+		if (player.doibai == 0) return api.sendMessage("You have used all your card exchange attempts", threadID, messageID);
+		if (player.ready == true) return api.sendMessage("You are already ready and cannot exchange cards!", threadID, messageID);
 		const card = ["card1","card2","card3"];
 		player[card[(Math.floor(Math.random() * card.length))]] = Math.floor(Math.random() * (9 - 1 + 1)) + 1;
 		player.tong = (player.card1 + player.card2 + player.card3);
@@ -54,7 +54,7 @@ module.exports.handleEvent = async ({ event, api, Users }) => {
 		player.doibai -= 1;
 		global.moduleData.baicao.set(values);
 		return api.sendMessage(`Your cards after the exchange: ${player.card1} | ${player.card2} | ${player.card3} \n\nYour total: ${player.tong}`, player.id, (error, info) => {
-			if (error) api.sendMessage(`Không thể exchange cards cho người dùng: ${player.id}`, threadID)
+			if (error) api.sendMessage(`Unable to exchange cards for user: ${player.id}`, threadID)
 		});
 	}
 
