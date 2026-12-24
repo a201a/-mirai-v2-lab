@@ -1,6 +1,8 @@
 const { spawn } = require("node:child_process");
+const fs = require("node:fs");
 const path = require("node:path");
 const logger = require("./utils/log");
+const config = require("./config.json");
 
 const MAX_RESTARTS = 5;
 const BASE_DELAY_MS = 5000;
@@ -10,6 +12,38 @@ let child = null;
 let restartCount = 0;
 let restartTimer = null;
 let stopping = false;
+
+function prepareAppState() {
+  const appStatePath = path.resolve(
+    __dirname,
+    config.APPSTATEPATH || "appstate.json"
+  );
+
+  if (process.env.APPSTATE_JSON) {
+    let appState;
+
+    try {
+      appState = JSON.parse(process.env.APPSTATE_JSON);
+    } catch {
+      throw new Error("APPSTATE_JSON must contain valid JSON.");
+    }
+
+    if (!Array.isArray(appState)) {
+      throw new Error("APPSTATE_JSON must be a JSON array of Facebook cookies.");
+    }
+
+    fs.mkdirSync(path.dirname(appStatePath), { recursive: true });
+    fs.writeFileSync(appStatePath, JSON.stringify(appState), { mode: 0o600 });
+    logger("AppState loaded from the protected environment variable.", "[ Starting ]");
+    return;
+  }
+
+  if (!fs.existsSync(appStatePath)) {
+    throw new Error(
+      "No appstate file found. Add APPSTATE_JSON as a protected Vercel environment variable."
+    );
+  }
+}
 
 function startBot() {
   if (stopping) return;
@@ -85,4 +119,10 @@ function shutdown(signal) {
 process.on("SIGINT", () => shutdown("SIGINT"));
 process.on("SIGTERM", () => shutdown("SIGTERM"));
 
-startBot();
+try {
+  prepareAppState();
+  startBot();
+} catch (error) {
+  logger(error.message, "error");
+  process.exit(1);
+}
