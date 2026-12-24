@@ -11,10 +11,10 @@ module.exports = function ({ models, api }) {
 			else if (global.data.allUserID.includes(id)) {
 				const nameUser = (await this.getData(id)).name;
 				if (nameUser) return nameUser;
-				else return "Người dùng facebook";
-			} else return "Người dùng facebook";
+				else return "Facebook user";
+			} else return "Facebook user";
 		}
-		catch { return "Người dùng facebook" }
+		catch { return "Facebook user" }
 	}
 
 	async function getAll(...data) {
