@@ -34,7 +34,7 @@ module.exports.languages = {
         "missingInput": "Module name cannot be empty!",
         "moduleNotExist": "The specified module does not exist!",
         "dontHavePackage": "None",
-        "infoModule": "=== %1 ===\n- Được code bởi: %2\n- Phiên bản: %3\n- Các package yêu cầu: %4"
+        "infoModule": "=== %1 ===\n- Coded by: %2\n- Version: %3\n- Required packages: %4"
     },
     "en": {
         "nameExist": "Module's name is similar to another module!",
