@@ -98,7 +98,7 @@ async function finish(configValue) {
 	if (existsSync(`./tmp/${configValue.APPSTATEPATH}`)) copySync(`./tmp/${configValue.APPSTATEPATH}`, `./${configValue.APPSTATEPATH}`);
 	if (existsSync(`./tmp/${configValue.DATABASE.sqlite.storage}`)) copySync(`./tmp/${configValue.DATABASE.sqlite.storage}`, `./includes/${configValue.DATABASE.sqlite.storage}`);
 	if (existsSync("./tmp/newVersion")) removeSync("./tmp/newVersion");
-	console.log('>> Cập nhật hoàn tất <<');
-	console.log('>> TẤT CẢ NHỮNG DỮ LIỆU QUAN TRỌNG ĐÃ ĐƯỢC SAO LƯU VÀO THƯ MỤC "tmp" <<');
+	console.log('>> Update complete <<');
+	console.log('>> ALL IMPORTANT DATA HAS BEEN BACKED UP TO THE "tmp" DIRECTORY <<');
 	return process.exit(0);
 }
