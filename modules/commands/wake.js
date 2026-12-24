@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.2",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Tính thời gian thức dậy hoàn hảo cho bạn",
+	description: "Calculate the ideal time for you to wake up",
 	commandCategory: "health",
 	usages: "[Time]",
 	cooldowns: 5,
@@ -14,7 +14,7 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"returnTimeSet": "Nếu bạn thức vào lúc %1, những thời gian hoàn hảo nhất để ngủ là:\n%2"	
+		"returnTimeSet": "If you wake up at %1, the best times to go to sleep are:\n%2"	
 	},
 	"en": {
 		"returnTimeSet": "If you wake up at %1, perfect times to go to sleep is:\n%2"	
