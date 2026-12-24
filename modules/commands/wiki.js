@@ -3,9 +3,9 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Tìm mọi thông tin cần biêt thông qua Wikipedia",
+	description: "Search for information on Wikipedia",
 	commandCategory: "study",
-	usages: "[en] [thông tin cần tìm kiếm]",
+	usages: "[en] [search query]",
 	cooldowns: 1,
 	dependencies: {
         "wikijs": ""
@@ -14,8 +14,8 @@ module.exports.config = {
 
 module.exports.languages = {
     "vi": {
-        "missingInput": "Nội dung cần tìm kiếm không được để trống!",
-        "returnNotFound": "Không tìm thấy nội dung %1"
+        "missingInput": "The search query cannot be empty!",
+        "returnNotFound": "Could not find content for %1"
     },
     "en": {
         "missingInput": "Enter what you need to search for.",
