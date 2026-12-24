@@ -3,9 +3,9 @@ module.exports.config = {
     version: "1.0.1",
     hasPermssion: 0,
     credits: "Mirai Team",
-    description: "Tin tức trên vnexpress.net",
+    description: "News from vnexpress.net",
     commandCategory: "news",
-    usages: "[từ khóa]",
+    usages: "[keyword]",
     cooldowns: 5,
     dependencies: {
         "axios": "",
@@ -16,8 +16,8 @@ module.exports.config = {
 
 module.exports.languages = {
     "vi": {
-        "MissingInput": "Hãy nhập từ khóa bạn muốn tìm kiếm",
-        "notFoundResult": "Không có kết quả nào với từ khóa của bạn"
+        "MissingInput": "Please enter a search keyword",
+        "notFoundResult": "No results found for your keyword"
     },
     "en": {
         "MissingInput": "Enter what you want to search ",
