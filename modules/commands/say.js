@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Khiến bot trả về file âm thanh của chị google thông qua văn bản",
+	description: "Make the bot return a Google voice audio file from text",
 	commandCategory: "media",
 	usages: "[ru/en/ko/ja] [Text]",
 	cooldowns: 5,
