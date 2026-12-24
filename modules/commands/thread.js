@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.5",
 	hasPermssion: 2,
 	credits: "Mirai Team",
-	description: "Cấm hoặc gỡ cấm nhóm",
+	description: "Ban or unban a group",
 	commandCategory: "system",
 	usages: "[unban/ban/search] [ID or text]",
 	cooldowns: 5,
@@ -14,30 +14,30 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"reason": "Lý do",
-		"at": "vào lúc",
-		"allCommand": "toàn bộ lệnh",
-		"commandList": "những lệnh",
-		"banSuccess": "[ Ban Thread ] Đã xử lý thành công yêu cầu cấm nhóm có ID %1",
-		"unbanSuccess": "[ Unban Thread ] Đã xử lý thành công yêu cầu gỡ cấm nhóm có ID %1",
-		"banCommandSuccess": "[ banCommand Thread ] Đã xử lý thành công yêu cầu cấm lệnh đối với nhóm có ID %1",
-		"unbanCommandSuccess": "[ UnbanCommand Thread ] Đã xử lý thành công yêu cầu gỡ cấm %1 đối với nhóm có ID %2",
-		"errorReponse": "%1 Không thể hoàn tất công việc bạn yêu cầu đối với nhóm có ID %2",
-		"IDNotFound": "%1 ID bạn nhập không tồn tại trong cơ sở dữ liệu",
-		"existBan": "[ Ban Thread ] ID %1 đã bị ban từ trước %2 %3",
-		"notExistBan": "[ Unban Thread ] ID bạn nhập chưa từng bị cấm sử dụng bot",
-		"missingCommandInput": "%1 Phần command cần cấm không được để trống!",
-		"notExistBanCommand": "[ UnbanCommand Thread ] Hiện tại ID nhóm bạn nhập chưa từng bị cấm sử dụng lệnh",
+		"reason": "Reason",
+		"at": "at",
+		"allCommand": "all commands",
+		"commandList": "commands",
+		"banSuccess": "[ Ban Thread ] Successfully processed the ban request for group ID %1",
+		"unbanSuccess": "[ Unban Thread ] Successfully processed the unban request for group ID %1",
+		"banCommandSuccess": "[ Ban Command Thread ] Successfully processed the command ban request for group ID %1",
+		"unbanCommandSuccess": "[ Unban Command Thread ] Successfully processed the request to unban %1 for group ID %2",
+		"errorReponse": "%1 Unable to complete your request for group ID %2",
+		"IDNotFound": "%1 The ID you entered does not exist in the database",
+		"existBan": "[ Ban Thread ] ID %1 was already banned %2 %3",
+		"notExistBan": "[ Unban Thread ] The ID you entered has not been banned from using the bot",
+		"missingCommandInput": "%1 The command to restrict cannot be empty!",
+		"notExistBanCommand": "[ Unban Command Thread ] The specified group ID has not been banned from using commands",
 
-		"returnBan": "[ Ban Thread ] Hiện tại bạn đang yêu cầu cấm nhóm:\n- ID nhóm cần cấm: %1%2\n\n❮ Reaction tin nhắn này để xác thực ❯",
-		"returnUnban": "[ Unban Thread ] Hiện tại bạn đang yêu cầu gỡ cấm nhóm:\n- ID nhóm cần gỡ cấm: %1\n\n❮ Reaction tin nhắn này để xác thực ❯",
-		"returnBanCommand": "[ banCommand Thread ] Hiện tại bạn đang yêu cầu cấm sử dụng lệnh đối với nhóm:\n - ID nhóm cần cấm: %1\n- Các lệnh cần cấm: %2\n\n❮ Reaction tin nhắn này để xác thực ❯",
-		"returnUnbanCommand": "[ UnbanCommand Thread ] Hiện tại bạn đang yêu cầu gỡ cấm sử dụng lệnh đối với nhóm:\n - ID nhóm cần gỡ cấm lệnh: %1\n- Các lệnh cần gỡ cấm: %2\n\n❮ Reaction tin nhắn này để xác thực ❯",
+		"returnBan": "[ Ban Thread ] You are about to ban this group:\n- Group ID: %1%2\n\n❮ React to this message to confirm ❯",
+		"returnUnban": "[ Unban Thread ] You are about to unban this group:\n- Group ID: %1\n\n❮ React to this message to confirm ❯",
+		"returnBanCommand": "[ Ban Command Thread ] You are about to restrict commands in this group:\n- Group ID: %1\n- Commands: %2\n\n❮ React to this message to confirm ❯",
+		"returnUnbanCommand": "[ Unban Command Thread ] You are about to restore command access in this group:\n- Group ID: %1\n- Commands: %2\n\n❮ React to this message to confirm ❯",
 	
-		"returnResult": "Đây là kết quả phù hợp: \n",
-		"returnNull": "Không tìm thấy kết quả dựa vào tìm kiếm của bạn!",
-		"returnList": "[ Thread List ]\nHiện tại đang có %1 nhóm bị ban, dưới đây là %2 nhóm\n\n%3",
-		"returnInfo": "[ Info Thread ] Đây là một sô thông tin về nhóm bạn cần tìm:\n- ID của nhóm: %1n- Có bị ban?: %2 %3 %4\n- Bị ban lệnh?: %5"
+		"returnResult": "Matching results: \n",
+		"returnNull": "No results matched your search!",
+		"returnList": "[ Thread List ]\nThere are currently %1 banned groups. Showing %2 groups:\n\n%3",
+		"returnInfo": "[ Thread Info ] Group details:\n- Group ID: %1\n- Banned: %2 %3 %4\n- Command-restricted: %5"
 	},
 	"en": {
 		"reason": "Reason",
@@ -214,7 +214,7 @@ module.exports.run = async ({ event, api, args, Threads, getText }) => {
 				reason = (global.data.commandBanned.get(targetID)).join(" ");
 			}
 			const commandNeedBan = reason.split(" ");
-			return api.sendMessage(getText("returnUnbanCommand", targetID, ((commandNeedBan.length == global.data.commandBanned.get(targetID).length) ? "toàn bộ lệnh" : commandNeedBan.join(", "))), threadID, (error, info) => {
+			return api.sendMessage(getText("returnUnbanCommand", targetID, ((commandNeedBan.length == global.data.commandBanned.get(targetID).length) ? "all commands" : commandNeedBan.join(", "))), threadID, (error, info) => {
 				global.client.handleReaction.push({
 					type: "unbanCommand",
 					targetID,
