@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Xem thông tin thời tiết tại khu vực",
+	description: "View weather information for a location",
 	commandCategory: "other",
 	usages: "[Location]",
 	cooldowns: 5,
@@ -18,8 +18,8 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"locationNotExist": "Địa điểm %1 không tồn tại!",
-		"returnResult": "🌡 Nhiệt độ: %1°C\n🌡 Nhiệt độ cơ thể cảm nhận được: %2°C\n☁️ Cảnh quan hiện tại: %3\n💦 Độ ẩm: %4%\n💨 Tốc độ gió: %5km/h\n🌅 Mặt trời mọc vào lúc: %6\n🌄 Mặt trời lặn vào lúc: %7\n"
+		"locationNotExist": "Location %1 does not exist!",
+		"returnResult": "🌡 Temperature: %1°C\n🌡 Feels like: %2°C\n☁️ Current conditions: %3\n💦 Humidity: %4%\n💨 Wind speed: %5 km/h\n🌅 Sunrise: %6\n🌄 Sunset: %7\n"
 	},
 	"en": {
 		"locationNotExist": "Can't find %1.",
