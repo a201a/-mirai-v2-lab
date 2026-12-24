@@ -102,7 +102,7 @@ module.exports.handleReply = async function ({ event, api, Currencies, handleRep
                 }
 
                 case "2": {
-                    return api.sendMessage("「 Fishing Buy 」\nReply to this message with the number of your choice\n\n❯ 1/ Sell all fish.\n❯ 2/ Sell 'Rare' fish.\n❯ 3/ Sell 'Common' fish\n❯ 4/ Sell 'Uncommon' fish\n❯ 5/ Sell 'Very Common' fish\n❯ 6/ Bán cá loại 'Very Rare'", threadID, (error, info) => {
+                    return api.sendMessage("「 Fishing Buy 」\nReply to this message with the number of your choice\n\n❯ 1/ Sell all fish.\n❯ 2/ Sell 'Rare' fish.\n❯ 3/ Sell 'Common' fish\n❯ 4/ Sell 'Uncommon' fish\n❯ 5/ Sell 'Very Common' fish\n❯ 6/ Sell 'Very Rare' fish", threadID, (error, info) => {
                         client.handleReply.push({
                             name: this.config.name,
                             messageID: info.messageID,
