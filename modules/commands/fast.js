@@ -3,7 +3,7 @@ module.exports.config = {
     version: "1.0.0",
     hasPermssion: 2,
     credits: "Mirai Team",
-    description: "Kiểm tra tốc độ mạng",
+    description: "Check internet speed",
     commandCategory: "system",
     cooldowns: 15,
     dependencies: {
@@ -31,6 +31,6 @@ module.exports.run = async function({ api, event }) {
 		);
 	}
 	catch {
-		return api.sendMessage("Không thể speedtest ngay lúc này, hãy thử lại sau!", event.threadID, event.messageID);
+		return api.sendMessage("Unable to run the speed test right now. Please try again later!", event.threadID, event.messageID);
 	}
 }
