@@ -3,21 +3,21 @@ module.exports.config = {
 	version: "1.0.5",
 	credits: "Mirai Team",
 	hasPermssion: 2,
-	description: "Quản lý tin nhắn chờ của bot",
+	description: "Manage the bot's pending messages",
 	commandCategory: "system",
 	cooldowns: 5
 };
 
 module.exports.languages = {
     "vi": {
-        "invaildNumber": "%1 không phải là một con số hợp lệ",
-        "cancelSuccess": "Đã từ chối thành công %1 nhóm!",
-        "notiBox": "Box của bạn đã được admin phê duyệt để có thể sử dụng bot",
-        "approveSuccess": "Đã phê duyệt thành công %1 nhóm!",
+        "invaildNumber": "%1 is not a valid number",
+        "cancelSuccess": "Successfully rejected %1 group(s)!",
+        "notiBox": "Your group has been approved by an administrator to use the bot",
+        "approveSuccess": "Successfully approved %1 group(s)!",
 
-        "cantGetPendingList": "Không thể lấy danh sách các nhóm đang chờ!",
-        "returnListPending": "「PENDING」❮ Tổng số nhóm cần duyệt: %1 nhóm ❯\n\n%2",
-        "returnListClean": "「PENDING」Hiện tại không có nhóm nào trong hàng chờ"
+        "cantGetPendingList": "Unable to retrieve the list of pending groups!",
+        "returnListPending": "「PENDING」❮ Total groups awaiting approval: %1 ❯\n\n%2",
+        "returnListClean": "「PENDING」There are currently no groups in the queue"
     },
     "en": {
         "invaildNumber": "%1 is not an invalid number",
