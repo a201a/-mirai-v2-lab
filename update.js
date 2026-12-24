@@ -3,19 +3,19 @@ try {
 			axios = require("axios"),
 			extract = require("extract-zip"),
 			exec = require('child_process').exec;
-} catch { return console.error("[!] Hiện tại bạn chưa cài đặt các package hỗ trợ việc update, nhập vào cmd/terminal 'npm install --save fs-extra axios extract-zip child_process'"); }
+} catch { return console.error("[!] Required update packages are not installed. Run 'npm install --save fs-extra axios extract-zip child_process' in cmd/terminal."); }
 
 try {
 	var configValue = require("./config.json");
-	console.log("Đã tìm thấy file config");
+	console.log("Config file found");
 }
 catch (error) {
-if (error) return console.log("Không tìm thấy file config của bot!");
+if (error) return console.log("Bot configuration file not found!");
 }
 
 (async () => {
 	try {
-		console.log("====== VUI LÒNG KHÔNG TẮT CMD/TERMINAL NÀY CHO TỚI KHI UPDATE HOÀN TẤT ======");
+		console.log("====== DO NOT CLOSE THIS CMD/TERMINAL WINDOW UNTIL THE UPDATE IS COMPLETE ======");
 		await backup(configValue);
 		await clone();
 		await clean();
@@ -27,9 +27,9 @@ if (error) return console.log("Không tìm thấy file config của bot!");
 })();
 
 async function backup(configValue) {
-	console.log('-> Đang xóa bản sao lưu cũ');
+	console.log('-> Removing old backup');
 	removeSync(process.cwd() + '/tmp');
-	console.log('-> Đang sao lưu dữ liệu');
+	console.log('-> Backing up data');
 	mkdirSync(process.cwd() + '/tmp');
     mkdirSync(process.cwd() + "/tmp/main")
 	if (existsSync('./modules')) copySync('./modules', './tmp/modules');
@@ -39,12 +39,12 @@ async function backup(configValue) {
 }
 
 async function clean() {
-	console.log('-> Đang xóa bản cũ');
+	console.log('-> Removing old version');
 	readdirSync('.').forEach(item => { if (item != 'tmp') removeSync(item); });
 }
 
 async function clone() {
-	console.log('-> Đang tải bản cập nhật mới');
+	console.log('-> Downloading the latest update');
 	const response = await axios({
 		method: 'GET',
 		url: "https://github.com/miraiPr0ject/miraiv2/archive/refs/heads/main.zip",
@@ -57,12 +57,12 @@ async function clone() {
 
 	return new Promise((resolve, reject) => {
 		writer.on('finish', resolve);
-		writer.on('error', (e) => reject('[!] Không thể tải xuống bản cập nhật [!] ' + e));
+		writer.on('error', (e) => reject('[!] Unable to download the update [!] ' + e));
 	});
 }
 
 function unzip() {
-	console.log('-> Unzip bản cập nhật mới');
+	console.log('-> Extracting the latest update');
 	return extract("./tmp/main.zip", { dir: process.cwd() + "/tmp/main" }, (error) => {
 		console.log(error);
         if (error) throw new Error(error);
@@ -71,22 +71,22 @@ function unzip() {
 }
 
 function install () {
-    console.log('-> Đang cài đặt bản cập nhật mới');
+    console.log('-> Installing the latest update');
     copySync(process.cwd() + '/tmp/main/miraiv2-main/', './');
     return;
 }
 
 function modules() {
 	return new Promise(function (resolve, reject) {
-		console.log('-> Đang cài đặt modules');
+		console.log('-> Installing modules');
 		let child = exec('npm install');
 		child.stdout.on('end', resolve);
 		child.stderr.on('data', data => {
 			if (data.toLowerCase().includes('error')) {
-				console.error('[!] Đã có lỗi xảy ra. Vui lòng tạo bài đăng và gửi file updateError.log ở mục Issue trên Github [!]');
+				console.error('[!] An error occurred. Please create a GitHub issue and attach updateError.log [!]');
 				data = data.replace(/\r?\n|\r/g, '');
 				writeFileSync('updateError.log', data);
-				console.log("[!] Hủy quá trình cài đặt modules do đã có lỗi xảy ra buộc người dùng phải cài đặt modules bằng tay, tiến hành cài đặt những bước cuối cùng [!]");
+				console.log("[!] Module installation was stopped due to an error. The user must install modules manually. Proceeding with the final setup steps [!]");
 				resolve();
 			}
 		});
@@ -94,7 +94,7 @@ function modules() {
 }
 
 async function finish(configValue) {
-	console.log('-> Đang hoàn tất');
+	console.log('-> Finalizing');
 	if (existsSync(`./tmp/${configValue.APPSTATEPATH}`)) copySync(`./tmp/${configValue.APPSTATEPATH}`, `./${configValue.APPSTATEPATH}`);
 	if (existsSync(`./tmp/${configValue.DATABASE.sqlite.storage}`)) copySync(`./tmp/${configValue.DATABASE.sqlite.storage}`, `./includes/${configValue.DATABASE.sqlite.storage}`);
 	if (existsSync("./tmp/newVersion")) removeSync("./tmp/newVersion");
