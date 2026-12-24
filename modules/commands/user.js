@@ -21,8 +21,8 @@ module.exports.languages = {
 		"unbanCommandSuccess": "[ Unban Command User ] Successfully restored %1 for user: %2",
 		"errorReponse": "%1 Unable to complete your request",
 		"IDNotFound": "%1 The user ID you entered does not exist in the database",
-		"existBan": "[ Ban User ] User %1 đã bị ban từ trước %2 %3",
-		"notExistBan": "[ Unban User ] User bạn nhập chưa từng bị cấm sử dụng bot",
+		"existBan": "[ Ban User ] User %1 was already banned %2 %3",
+		"notExistBan": "[ Unban User ] The specified user has not been banned from using the bot",
 		"missingCommandInput": "%1 The command to restrict cannot be empty!",
 		"notExistBanCommand": "[ Unban Command User ] The specified user ID has not been restricted from using commands",
 
