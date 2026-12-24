@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.5",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Kiểm tra lượt tương tác trong nhóm",
+	description: "Check group activity",
 	commandCategory: "system",
 	usages: "[all/tag]",
 	cooldowns: 5,
@@ -15,8 +15,8 @@ module.exports.config = {
 module.exports.languages = {
     "vi": {
         "all": "%1/ %2 với %3 tin nhắn\n",
-        "mention": "%1 đứng hạng %2 với %3 tin nhắn",
-        "myself": "Bạn đang đứng hạng %1 với %2 tin nhắn"
+        "mention": "%1 is ranked %2 with %3 messages",
+        "myself": "You are ranked %1 with %2 messages"
     },
     "en": {
         "all": "%1/ %2 with %3 messages\n",
