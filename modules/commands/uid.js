@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.0",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Lấy ID người dùng.",
+	description: "Get a user ID.",
 	commandCategory: "other",
 	cooldowns: 5
 };
