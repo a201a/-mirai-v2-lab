@@ -3,22 +3,22 @@ module.exports.config = {
     version: "1.0.1",
     hasPermssion: 0,
     credits: "Mirai Team",
-    description: "Chuyển tiền cho người khác",
+    description: "Transfer money to another user",
     commandCategory: "economy",
-    usages: "[tag người dùng] [Số tiền cần chuyển]",
+    usages: "[mention user] [amount to transfer]",
     cooldowns: 5
 };
 
 module.exports.languages = {
     "vi": {
-        "missingTag": "[ PAY ] Bạn phải tag người cần chuyển tiền",
-        "overTagLength": "[ PAY ] Vui lòng chỉ tag một người duy nhất",
-        "userNotExist": "[ PAY ] Người dùng bạn cần chuyển không tồn tại trong hệ thống!",
-        "invalidInput": "[ PAY ] Số tiền bạn nhập không phù hợp để chuyển",
-        "payerNotExist": "[ PAY ] Hiện tại bạn không tồn tại trong hệ thống, vui lòng chờ 5 giây sau đó thử lại",
-        "notEnoughMoney": "[ PAY ] Bạn không đủ tiền để thực hiện giao dịch!",
-        "paySuccess": "[ PAY ] Đã chuyển thành công %1$ (15% tax) cho người dùng: %2",
-        "error": "[ PAY ] Đã xảy ra lỗi không mong muốn trong lúc thực hiện giao dịch"
+        "missingTag": "[ PAY ] You must mention the user you want to pay",
+        "overTagLength": "[ PAY ] Please mention only one user",
+        "userNotExist": "[ PAY ] The recipient does not exist in the system!",
+        "invalidInput": "[ PAY ] The amount you entered is invalid",
+        "payerNotExist": "[ PAY ] Your account is not registered in the system. Please wait 5 seconds and try again.",
+        "notEnoughMoney": "[ PAY ] You do not have enough money to complete this transaction!",
+        "paySuccess": "[ PAY ] Successfully transferred $%1 (15% tax) to user: %2",
+        "error": "[ PAY ] An unexpected error occurred during the transaction"
     },
     "en": {
         "missingTag": "[ PAY ] No recipient tagged.",
