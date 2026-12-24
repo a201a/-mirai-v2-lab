@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.0",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Phiên bản xịn hơn của short, recode by CatalizCS!",
+	description: "An enhanced version of short, recoded by CatalizCS!",
 	commandCategory: "system",
     usages: "[all/delete/empty]",
 	cooldowns: 5,
@@ -15,14 +15,14 @@ module.exports.config = {
 
 module.exports.languages = {
     "vi": {
-        "misingKeyword": "「Shortcut」từ khóa nhận diện không được để trống!",
-        "shortcutExist": "「Shortcut」Input đã tồn tại từ trước!",
-        "requestResponse": "「Shortcut」Reply tin nhắn này để nhập câu trả lời khi sử dụng từ khóa",
-        "addSuccess": "「Shortcut」Đã thêm thành công shortcut mới, dươi đây là phần tổng quát:\n- ID:%1\n- Input: %2\n- Output: %3",
-        "listShortcutNull": "「Shortcut」hiện tại nhóm của bạn chưa có shortcut nào được set!",
-        "removeSuccess": "「Shortcut」Đã xóa thành công!",
-        "returnListShortcut": "「Shortcut」Dưới đây là toàn bộ shortcut nhóm có:\n[stt]/ [Input] => [Output]\n\n%1",
-        "requestKeyword": "「Shortcut」Reply tin nhắn này để nhập từ khóa cho shortcut"
+        "misingKeyword": "「Shortcut」The trigger keyword cannot be empty!",
+        "shortcutExist": "「Shortcut」This input already exists!",
+        "requestResponse": "「Shortcut」Reply to this message to enter the response for this keyword",
+        "addSuccess": "「Shortcut」New shortcut added successfully. Details:\n- ID: %1\n- Input: %2\n- Output: %3",
+        "listShortcutNull": "「Shortcut」Your group does not have any shortcuts configured yet!",
+        "removeSuccess": "「Shortcut」Successfully deleted!",
+        "returnListShortcut": "「Shortcut」Here are all shortcuts in this group:\n[No.]/ [Input] => [Output]\n\n%1",
+        "requestKeyword": "「Shortcut」Reply to this message to enter the shortcut keyword"
     },
     "en": {
         "misingKeyword": "「Shortcut」Keyword must not be blank!",
