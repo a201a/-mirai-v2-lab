@@ -3,19 +3,19 @@ module.exports.config = {
     version: "1.0.1",
     hasPermssion: 0,
     credits: "Mirai Team",
-    description: "Đánh bạc bằng hình thức hoa quả",
+    description: "Fruit-themed slot machine game",
     commandCategory: "game-sp",
-    usages: "[số coin cần đặt]",
+    usages: "[bet amount]",
     cooldowns: 5,
 };
 
 module.exports.languages = {
     "vi": {
-        "missingInput": "[ SLOT ] Số tiền đặt cược không được để trống hoặc là số âm",
-        "moneyBetNotEnough": "[ SLOT ] Số tiền bạn đặt lớn hơn hoặc bằng số dư của bạn!",
-        "limitBet": "[ SLOT ] Số coin đặt không được dưới 50$!",
-        "returnWin": "🎰 %1 | %2 | %3 🎰\nBạn đã thắng với %4$",
-        "returnLose": "🎰 %1 | %2 | %3 🎰\nBạn đã thua và mất %4$"
+        "missingInput": "[ SLOT ] The bet amount cannot be empty or negative",
+        "moneyBetNotEnough": "[ SLOT ] Your bet must be less than your balance!",
+        "limitBet": "[ SLOT ] The minimum bet is $50!",
+        "returnWin": "🎰 %1 | %2 | %3 🎰\nYou won $%4!",
+        "returnLose": "🎰 %1 | %2 | %3 🎰\nYou lost $%4."
     },
     "en": {
         "missingInput": "[ SLOT ] The bet money must not be blank or a negative number",
