@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Gỡ tin nhắn của bot",
+	description: "Unsend a bot message",
 	commandCategory: "system",
 	usages: "unsend",
 	cooldowns: 0
@@ -11,8 +11,8 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"returnCant": "Không thể gỡ tin nhắn của người khác.",
-		"missingReply": "Hãy reply tin nhắn cần gỡ."
+		"returnCant": "You cannot unsend another user's message.",
+		"missingReply": "Please reply to the message you want to unsend."
 	},
 	"en": {
 		"returnCant": "Can't to unsend message from other user.",
