@@ -144,7 +144,7 @@ module.exports.handleReply = async function ({ event, api, Currencies, handleRep
                 dataUser.fishingrod.rateBroken = itemUserChoose.rateBroken;
                 await decreaseMoney(senderID, itemUserChoose.cost);
                 writeFileSync(dirUser, JSON.stringify(dataUser, null, 4), "utf-8");
-                return api.sendMessage(`[ Fishing Buy ] Successfully purchased "${itemUserChoose.name}" với giá ${itemUserChoose.cost}$`, threadID, messageID);
+                return api.sendMessage(`[ Fishing Buy ] Successfully purchased "${itemUserChoose.name}" for $${itemUserChoose.cost}`, threadID, messageID);
             } catch (error) { console.log(error); return api.sendMessage("[ Fishing Buy ] An unexpected error occurred during your transaction!", threadID, messageID) }
         }
 
@@ -197,7 +197,7 @@ module.exports.handleReply = async function ({ event, api, Currencies, handleRep
             switch (body) {
                 case "1": {
                     const dataUser = JSON.parse(readFileSync(dirUser, "utf-8"));
-                    return api.sendMessage(`[ Fishing Upgrage ] Hiện tại bạn đang có ${dataUser.inventory.length + 1} vị trí có thể chứa đồ\nĐể mua thêm vị trí chứa đồ, bạn hãy reply(phản hồi) tin nhắn này số lượng vị trí bạn muốn mua!`, threadID, (error, info) => {
+                    return api.sendMessage(`[ Fishing Upgrage ] You currently have ${dataUser.inventory.length + 1} inventory slots.\nTo purchase more slots, reply to this message with the number of slots you want to buy!`, threadID, (error, info) => {
                         client.handleReply.push({
                             name: this.config.name,
                             messageID: info.messageID,
@@ -226,7 +226,7 @@ module.exports.handleReply = async function ({ event, api, Currencies, handleRep
         case "upgradestorage": {
             try {
                 if (isNaN(body)) return api.sendMessage("[ Fishing Upgrade ] Your selection must be a number!", threadID, messageID);
-                if (body < 0) return api.sendMessage("[ Fishing Upgrade ] Lựa chọn của bạn không phải là số âm!", threadID, messageID);
+                if (body < 0) return api.sendMessage("[ Fishing Upgrade ] Your selection cannot be a negative number!", threadID, messageID);
                 var dataUser = JSON.parse(readFileSync(dirUser, "utf-8"));
                 let userMoney = (await Currencies.getData(senderID)).money;
                 const moneyOfUpgrade = parseInt(body) * 2000;
@@ -238,7 +238,7 @@ module.exports.handleReply = async function ({ event, api, Currencies, handleRep
                 });
                 await decreaseMoney(senderID, moneyOfUpgrade);
                 writeFileSync(dirUser, JSON.stringify(dataUser, null, 4), "utf-8");
-                return api.sendMessage(`[ Fishing Upgrade ] Successfully purchased ${body} vị trí với giá ${moneyOfUpgrade}$!`, threadID, messageID);
+                return api.sendMessage(`[ Fishing Upgrade ] Successfully purchased ${body} slots for $${moneyOfUpgrade}!`, threadID, messageID);
             } catch (error) { console.log(error); return api.sendMessage("[ Fishing Upgrade ] An unexpected error occurred during your transaction!", threadID, messageID) }
         }
 
