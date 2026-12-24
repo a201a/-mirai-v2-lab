@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Lấy url download từ video, audio được gửi từ nhóm",
+	description: "Get a download URL from a video or audio file shared in the group",
 	commandCategory: "other",
 	usages: "getLink",
 	cooldowns: 5,
@@ -11,7 +11,7 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"invaidFormat": "❌ Tin nhắn bạn phản hồi phải là một audio, video, ảnh nào đó"
+		"invaidFormat": "❌ You must reply to an audio, video, or image message"
 	},
 	"en": {
 		"invaidFormat": "❌ Your need reply a message have contain an audio, video or picture"
