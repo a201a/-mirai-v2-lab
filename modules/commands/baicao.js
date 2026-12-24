@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.4",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Game bài cào dành cho nhóm có đặt cược",
+	description: "A group card game with bets",
 	commandCategory: "game-mp",
 	usages: "[start/join/info/leave]",
 	cooldowns: 1
@@ -18,7 +18,7 @@ module.exports.handleEvent = async ({ event, api, Users }) => {
 	var values = global.moduleData.baicao.get(threadID);
 	if (values.start != 1) return;
 
-	if (body.indexOf("chia bài") == 0) {
+	if (body.indexOf("deal cards") == 0) {
 		if (values.chiabai == 1) return;
 		for(const key in values.player) {
 			const card1 = Math.floor(Math.random() * (9 - 1 + 1)) + 1;
@@ -31,21 +31,21 @@ module.exports.handleEvent = async ({ event, api, Users }) => {
 			values.player[key].card2 = card2;
 			values.player[key].card3 = card3;
 			values.player[key].tong = tong;
-			api.sendMessage(`Bài của bạn: ${card1} | ${card2} | ${card3} \n\nTổng bài của bạn: ${tong}`, values.player[key].id, (error, info) => {
-				if (error) api.sendMessage(`Không thể chia bài cho người dùng: ${values.player[key].id}`, threadID)
+			api.sendMessage(`Your cards: ${card1} | ${card2} | ${card3} \n\nYour total: ${tong}`, values.player[key].id, (error, info) => {
+				if (error) api.sendMessage(`Không thể deal cards cho người dùng: ${values.player[key].id}`, threadID)
 			});
 				
 		}
 		values.chiabai = 1;
 		global.moduleData.baicao.set(threadID, values);
-		return api.sendMessage("Bài đã được chia thành công! tất cả mọi người đều có 2 lượt đổi bài nêú không thâý bài hãy kiểm tra lại tin nhắn chờ", threadID);
+		return api.sendMessage("Cards have been dealt! Everyone has two chances to exchange cards. If you cannot see your cards, check your message requests.", threadID);
 	}
 
-	if (body.indexOf("đổi bài") == 0) {
+	if (body.indexOf("exchange cards") == 0) {
 		if (values.chiabai != 1) return;
 		var player = values.player.find(item => item.id == senderID);
-		if (player.doibai == 0) return api.sendMessage("Bạn đã sử dụng toàn bộ lượt đổi bài", threadID, messageID);
-		if (player.ready == true) return api.sendMessage("Bạn đã ready, bạn không thể đổi bài!", threadID, messageID);
+		if (player.doibai == 0) return api.sendMessage("Bạn đã sử dụng toàn bộ lượt exchange cards", threadID, messageID);
+		if (player.ready == true) return api.sendMessage("Bạn đã ready, bạn không thể exchange cards!", threadID, messageID);
 		const card = ["card1","card2","card3"];
 		player[card[(Math.floor(Math.random() * card.length))]] = Math.floor(Math.random() * (9 - 1 + 1)) + 1;
 		player.tong = (player.card1 + player.card2 + player.card3);
@@ -53,8 +53,8 @@ module.exports.handleEvent = async ({ event, api, Users }) => {
 		if (player.tong >= 10) player.tong -= 10;
 		player.doibai -= 1;
 		global.moduleData.baicao.set(values);
-		return api.sendMessage(`Bài của bạn sau khi được đổi: ${player.card1} | ${player.card2} | ${player.card3} \n\nTổng bài của bạn: ${player.tong}`, player.id, (error, info) => {
-			if (error) api.sendMessage(`Không thể đổi bài cho người dùng: ${player.id}`, threadID)
+		return api.sendMessage(`Your cards after the exchange: ${player.card1} | ${player.card2} | ${player.card3} \n\nYour total: ${player.tong}`, player.id, (error, info) => {
+			if (error) api.sendMessage(`Không thể exchange cards cho người dùng: ${player.id}`, threadID)
 		});
 	}
 
@@ -73,13 +73,13 @@ module.exports.handleEvent = async ({ event, api, Users }) => {
 
 			for (const info of player) {
 				const name = await Users.getNameUser(info.id);
-				ranking.push(`${num++} • ${name} với ${info.card1} | ${info.card2} | ${info.card3} => ${info.tong} nút\n`);
+				ranking.push(`${num++} • ${name} with ${info.card1} | ${info.card2} | ${info.card3} => ${info.tong} points\n`);
 			}
 
 			global.moduleData.baicao.delete(threadID);
-			return api.sendMessage(`Kết quả:\n\n ${ranking.join("\n")}`, threadID);
+			return api.sendMessage(`Results:\n\n ${ranking.join("\n")}`, threadID);
 		}
-		else return api.sendMessage(`Người chơi: ${name} Đã sẵn sàng lật bài, còn lại: ${values.player.length - values.ready} người chơi chưa lật bài`, event.threadID);
+		else return api.sendMessage(`Player: ${name} is ready to reveal their cards. Remaining: ${values.player.length - values.ready} players have not revealed their cards`, event.threadID);
 	}
 	
 	if (body.indexOf("nonready") == 0) {
@@ -90,7 +90,7 @@ module.exports.handleEvent = async ({ event, api, Users }) => {
 			const name = global.data.userName.get(info.id) || await Users.getNameUser(info.id);
 			msg.push(name);
 		}
-		if (msg.length != 0) return api.sendMessage("Những người chơi chưa ready bao gồm: " + msg.join(", "), threadID);
+		if (msg.length != 0) return api.sendMessage("Players who are not ready: " + msg.join(", "), threadID);
 		else return;
 	}
 }
@@ -107,33 +107,33 @@ module.exports.run = async ({ api, event, args }) => {
 	switch (args[0]) {
 		case "create":
 		case "-c": {
-			if (global.moduleData.baicao.has(threadID)) return api.sendMessage("Hiện tại nhóm này đang có bàn bài cào đang được mở", threadID, messageID);
+			if (global.moduleData.baicao.has(threadID)) return api.sendMessage("A card game table is already open in this group", threadID, messageID);
 			global.moduleData.baicao.set(event.threadID, { "author": senderID, "start": 0, "chiabai": 0, "ready": 0, player: [ { "id": senderID, "card1": 0, "card2": 0, "card3": 0, "doibai": 2, "ready": false } ] });
-			return api.sendMessage("Bàn bài cào của bạn đã được tạo thành công!, để tham gia bạn hãy nhập baicao join", threadID, messageID);
+			return api.sendMessage("Your card game table was created! To join, enter baicao join.", threadID, messageID);
 		}
 		
 		case "join":
 		case "-j": {
-			if (!values) return api.sendMessage("Hiện tại chưa có bàn bài cào nào, bạn có thể tạo bằng cách sử dụng baicao create", threadID, messageID);
-			if (values.start == 1) return api.sendMessage("Hiện tại bàn bài cào đã được bắt đầu", threadID, messageID);
-			if (values.player.find(item => item.id == senderID)) return api.sendMessage("Bạn đã tham gia vào bàn bài cào này!", threadID, messageID);
+			if (!values) return api.sendMessage("There is no active card game table. Create one using baicao create.", threadID, messageID);
+			if (values.start == 1) return api.sendMessage("The card game has already started.", threadID, messageID);
+			if (values.player.find(item => item.id == senderID)) return api.sendMessage("You have already joined this card game!", threadID, messageID);
 			values.player.push({ "id": senderID, "card1": 0, "card2": 0, "card3": 0, "tong": 0, "doibai": 2, "ready": false });
 			global.moduleData.baicao.set(threadID, values);
-			return api.sendMessage("Bạn đã tham gia thành công!", threadID, messageID);
+			return api.sendMessage("You joined the game successfully!", threadID, messageID);
 		}
 
 		case "leave":
 		case "-l": {
-			if (typeof values.player == "undefined") return api.sendMessage("Hiện tại chưa có bàn bài cào nào, bạn có thể tạo bằng cách sử dụng baicao create", threadID, messageID);
-			if (!values.player.some(item => item.id == senderID)) return api.sendMessage("Bạn chưa tham gia vào bàn bài cào trong nhóm này!", threadID, messageID);
-			if (values.start == 1) return api.sendMessage("Hiện tại bàn bài cào đã được bắt đầu", threadID, messageID);
+			if (typeof values.player == "undefined") return api.sendMessage("There is no active card game table. Create one using baicao create.", threadID, messageID);
+			if (!values.player.some(item => item.id == senderID)) return api.sendMessage("You have not joined this group's card game!", threadID, messageID);
+			if (values.start == 1) return api.sendMessage("The card game has already started.", threadID, messageID);
 			if (values.author == senderID) {
 				global.moduleData.baicao.delete(threadID);
-				api.sendMessage("Author đã rời khỏi bàn, đồng nghĩa với việc bàn sẽ bị giải tán!", threadID, messageID);
+				api.sendMessage("The table owner has left, so the table will be closed!", threadID, messageID);
 			}
 			else {
 				values.player.splice(values.player.findIndex(item => item.id === senderID), 1);
-				api.sendMessage("Bạn đã rời khỏi bàn bài cào này!", threadID, messageID);
+				api.sendMessage("You have left this card game!", threadID, messageID);
 				global.moduleData.baicao.set(threadID, values);
 			}
 			return;
@@ -141,21 +141,21 @@ module.exports.run = async ({ api, event, args }) => {
 
 		case "start":
 		case "-s": {
-			if (!values) return api.sendMessage("Hiện tại chưa có bàn bài cào nào, bạn có thể tạo bằng cách sử dụng baicao create", threadID, messageID);
-			if (values.author !== senderID) return api.sendMessage("Bạn không phải là chủ bàn để có thể bắt đầu", threadID, messageID);
-			if (values.player.length <= 1) return api.sendMessage("Hiện tại bàn của bạn không có người chơi nào tham gia, bạn có thể mời người đấy tham gia bằng cách yêu cầu người chơi khác nhập baicao join", threadID, messageID);
-			if (values.start == 1) return api.sendMessage("Hiện tại bàn đã được bắt đầu bởi chủ bàn", threadID, messageID);
+			if (!values) return api.sendMessage("There is no active card game table. Create one using baicao create.", threadID, messageID);
+			if (values.author !== senderID) return api.sendMessage("You are not the table owner and cannot start the game.", threadID, messageID);
+			if (values.player.length <= 1) return api.sendMessage("No other players have joined your table. Invite someone to join by entering baicao join.", threadID, messageID);
+			if (values.start == 1) return api.sendMessage("The table owner has already started the game.", threadID, messageID);
 			values.start = 1;
-			return api.sendMessage("Bàn bài cào của bạn được bắt đầu", threadID, messageID);
+			return api.sendMessage("Your card game has started.", threadID, messageID);
 		}
 
 		case "info":
 		case "-i": {
-			if (typeof values.player == "undefined") return api.sendMessage("Hiện tại chưa có bàn bài cào nào, bạn có thể tạo bằng cách sử dụng baicao create", threadID, messageID);
+			if (typeof values.player == "undefined") return api.sendMessage("There is no active card game table. Create one using baicao create.", threadID, messageID);
 			return api.sendMessage(
-				"=== Bàn Bài Cào ===" +
-				"\n- Author Bàn: " + values.author +
-				"\n- Tổng số người chơi: " + values.player.length + " Người"
+				"=== Card Game Table ===" +
+				"\n- Table owner: " + values.author +
+				"\n- Total players: " + values.player.length + " players"
 			, threadID, messageID);
 		}
 
