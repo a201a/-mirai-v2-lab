@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Dịch văn bản",
+	description: "Translate text",
 	commandCategory: "media",
 	usages: "[en/ko/ja/vi] [Text]",
 	cooldowns: 5,
@@ -28,11 +28,11 @@ module.exports.run = async ({ api, event, args }) => {
 		lang = global.config.language;
 	}
 	return request(encodeURI(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${lang}&dt=t&q=${translateThis}`), (err, response, body) => {
-		if (err) return api.sendMessage("Đã có lỗi xảy ra!", event.threadID, event.messageID);
+		if (err) return api.sendMessage("An error occurred!", event.threadID, event.messageID);
 		var retrieve = JSON.parse(body);
 		var text = '';
 		retrieve[0].forEach(item => (item[0]) ? text += item[0] : '');
 		var fromLang = (retrieve[2] === retrieve[8][0][0]) ? retrieve[2] : retrieve[8][0][0]
-		api.sendMessage(`Bản dịch: ${text}\n - được dịch từ ${fromLang} sang ${lang}`, event.threadID, event.messageID);
+		api.sendMessage(`Translation: ${text}\n - translated from ${fromLang} to ${lang}`, event.threadID, event.messageID);
 	});
 }
