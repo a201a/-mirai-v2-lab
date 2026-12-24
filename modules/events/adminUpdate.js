@@ -3,7 +3,7 @@ module.exports.config = {
 	eventType: ["log:thread-admins","log:thread-name", "log:user-nickname"],
 	version: "1.0.1",
 	credits: "Mirai Team",
-	description: "Cập nhật thông tin nhóm một cách nhanh chóng",
+	description: "Quickly update group information",
     envConfig: {
         autoUnsend: true,
         sendNoti: true,
@@ -21,7 +21,7 @@ module.exports.run = async function ({ event, api, Threads }) {
             case "log:thread-admins": {
                 if (logMessageData.ADMIN_EVENT == "add_admin") {
                     dataThread.adminIDs.push({ id: logMessageData.TARGET_ID })
-                    if (global.configModule[this.config.name].sendNoti) api.sendMessage(`[ Thread Update ] Đã cập nhật người dùng ${logMessageData.TARGET_ID} trở thành quản trị viên nhóm`, threadID, async (error, info) => {
+                    if (global.configModule[this.config.name].sendNoti) api.sendMessage(`[ Thread Update ] User ${logMessageData.TARGET_ID} has been promoted to group administrator`, threadID, async (error, info) => {
                         if (global.configModule[this.config.name].autoUnsend) {
                             await new Promise(resolve => setTimeout(resolve, global.configModule[this.config.name].timeToUnsend * 1000));
                             return api.unsendMessage(info.messageID);
@@ -30,7 +30,7 @@ module.exports.run = async function ({ event, api, Threads }) {
                 }
                 else if (logMessageData.ADMIN_EVENT == "remove_admin") {
                     dataThread.adminIDs = dataThread.adminIDs.filter(item => item.id != logMessageData.TARGET_ID);
-                    if (global.configModule[this.config.name].sendNoti) api.sendMessage(`[ Thread Update ] Đã cập nhật người dùng ${logMessageData.TARGET_ID} trở thành thành viên`, threadID, async (error, info) => {
+                    if (global.configModule[this.config.name].sendNoti) api.sendMessage(`[ Thread Update ] User ${logMessageData.TARGET_ID} has been changed to a regular member`, threadID, async (error, info) => {
                         if (global.configModule[this.config.name].autoUnsend) {
                             await new Promise(resolve => setTimeout(resolve, global.configModule[this.config.name].timeToUnsend * 1000));
                             return api.unsendMessage(info.messageID);
@@ -43,7 +43,7 @@ module.exports.run = async function ({ event, api, Threads }) {
             case "log:user-nickname": {
                 dataThread.nicknames[logMessageData.participant_id] = logMessageData.nickname;
                 if (typeof global.configModule["nickname"] != "undefined" && !global.configModule["nickname"].allowChange.includes(threadID) && !dataThread.adminIDs.some(item => item.id == event.author) || event.author == api.getCurrentUserID()) return;
-                if (global.configModule[this.config.name].sendNoti) api.sendMessage(`[ Thread Update ] Đã cập nhật biệt danh của người dùng ${logMessageData.participant_id} thành: ${(logMessageData.nickname.length == 0) ? "tên gốc": logMessageData.nickname}`, threadID, async (error, info) => {
+                if (global.configModule[this.config.name].sendNoti) api.sendMessage(`[ Thread Update ] Updated the user's nickname ${logMessageData.participant_id} thành: ${(logMessageData.nickname.length == 0) ? "tên gốc": logMessageData.nickname}`, threadID, async (error, info) => {
                     if (global.configModule[this.config.name].autoUnsend) {
                         await new Promise(resolve => setTimeout(resolve, global.configModule[this.config.name].timeToUnsend * 1000));
                         return api.unsendMessage(info.messageID);
@@ -53,8 +53,8 @@ module.exports.run = async function ({ event, api, Threads }) {
             }
 
             case "log:thread-name": {
-                dataThread.threadName = event.logMessageData.name || "Không tên";
-                if (global.configModule[this.config.name].sendNoti) api.sendMessage(`[ Thread Update ] Đã cập nhật tên nhóm thành ${dataThread.threadName}`, threadID, async (error, info) => {
+                dataThread.threadName = event.logMessageData.name || "Unnamed group";
+                if (global.configModule[this.config.name].sendNoti) api.sendMessage(`[ Thread Update ] Updated the group name to ${dataThread.threadName}`, threadID, async (error, info) => {
                     if (global.configModule[this.config.name].autoUnsend) {
                         await new Promise(resolve => setTimeout(resolve, global.configModule[this.config.name].timeToUnsend * 1000));
                         return api.unsendMessage(info.messageID);
