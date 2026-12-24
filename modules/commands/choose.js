@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Nhờ bot chọn giúp một trong những thứ bạn cần làm ở bên dưới",
+	description: "Let the bot choose one of the options below for you",
 	commandCategory: "other",
 	usages: "[Option 1] | [Option 2]",
 	cooldowns: 5
@@ -11,7 +11,7 @@ module.exports.config = {
 
 module.exports.languages = {
 	"vi": {
-		"return": "%1 phù hợp với bạn hơn, tôi nghĩ vậy :thinking:"
+		"return": "I think %1 suits you better :thinking:"
 	},
 	"en": {
 		"return": "%1 is more suitable with you, I think so :thinking:"
