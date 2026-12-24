@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Xem thông tin phần cứng mà bot đang sử dụng",
+	description: "View the hardware information of the bot's host",
 	commandCategory: "system",
 	cooldowns: 5,
 	dependencies: {
